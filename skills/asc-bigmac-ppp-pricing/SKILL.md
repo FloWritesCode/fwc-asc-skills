@@ -48,11 +48,11 @@ $ASC subscriptions pricing prices import \
 
 ## Bundled script
 
-Installed path (default after `npx skills add FloWritesCode/asc-bigmac-ppp-pricing`):
+Installed path (from [FWC ASC Skills](https://github.com/FloWritesCode/fwc-asc-skills)):
 
 ```bash
+# npx skills add FloWritesCode/fwc-asc-skills --skill asc-bigmac-ppp-pricing
 SCRIPT=~/.cursor/skills/asc-bigmac-ppp-pricing/scripts/ppp_plan.py
-# Or from a git clone: skills/asc-bigmac-ppp-pricing/scripts/ppp_plan.py
 ```
 
 # 1) Audit only — which territories to raise/lower

@@ -1,107 +1,63 @@
-# asc-bigmac-ppp-pricing
+# FWC ASC Skills
 
-Cursor Agent Skill for **Big Mac PPP** subscription pricing with the unofficial [asc CLI](https://github.com/rudrankriyam/App-Store-Connect-CLI) and [The Economist Big Mac Index](https://github.com/TheEconomist/big-mac-data).
+Cursor Agent Skills for [App Store Connect](https://developer.apple.com/app-store-connect/) workflows using the unofficial [**asc** CLI](https://github.com/rudrankriyam/App-Store-Connect-CLI).
 
-Community-maintained; not affiliated with Apple, McDonald's, or The Economist.
-
-## What it does
-
-1. **Analyze** — Compare live App Store Connect prices to purchasing-power parity (PPP) by territory.
-2. **Plan** — Map PPP targets to valid App Store price points and write import CSVs.
-3. **Apply** — Schedule changes via `asc subscriptions pricing prices import` (with required `start-date` for approved subscriptions).
-
-Includes `scripts/ppp_plan.py` for automation and rate-limited ASC API calls.
-
-## Requirements
-
-- [asc CLI](https://github.com/rudrankriyam/App-Store-Connect-CLI) installed and authenticated (`asc doctor`)
-- Python 3.10+
-- Auto-renewable subscription IDs and US base prices (weekly + yearly)
+Maintained by [FloWritesCode](https://github.com/FloWritesCode). Community tooling — not affiliated with Apple.
 
 ## Installation
 
-### Cursor (recommended)
+Install the whole pack or one skill:
 
 ```bash
-npx skills add FloWritesCode/asc-bigmac-ppp-pricing
+# All skills (when supported by your installer)
+npx skills add FloWritesCode/fwc-asc-skills
+
+# One skill
+npx skills add FloWritesCode/fwc-asc-skills --skill asc-bigmac-ppp-pricing
 ```
 
-Or install a specific skill name if your tooling supports the `--skill` flag:
+Manual install for a single skill:
 
 ```bash
-npx skills add FloWritesCode/asc-bigmac-ppp-pricing --skill asc-bigmac-ppp-pricing
+git clone https://github.com/FloWritesCode/fwc-asc-skills.git
+cp -R fwc-asc-skills/skills/asc-bigmac-ppp-pricing ~/.cursor/skills/
 ```
 
-### Manual
+Requires [asc](https://github.com/rudrankriyam/App-Store-Connect-CLI) on your machine (`asc doctor`).
 
-```bash
-git clone https://github.com/FloWritesCode/asc-bigmac-ppp-pricing.git
-mkdir -p ~/.cursor/skills
-cp -R asc-bigmac-ppp-pricing/skills/asc-bigmac-ppp-pricing ~/.cursor/skills/
-```
+## Skills
 
-### asc skill pack (optional)
+| Skill | Description |
+|-------|-------------|
+| [**asc-bigmac-ppp-pricing**](skills/asc-bigmac-ppp-pricing/) | Audit and schedule subscription prices by **Big Mac PPP** (Economist index + `asc`) |
 
-If you use the broader ASC skills repo:
-
-```bash
-npx skills add rudrankriyam/app-store-connect-cli-skills
-```
-
-This repository is a **standalone** skill focused only on PPP pricing.
-
-## Quick start
-
-```bash
-SCRIPT=~/.cursor/skills/asc-bigmac-ppp-pricing/scripts/ppp_plan.py
-
-# Audit (no writes)
-python3 "$SCRIPT" analyze \
-  --app "YOUR_APP_ID" \
-  --yearly-sub "YEARLY_SUB_ID" \
-  --weekly-sub "WEEKLY_SUB_ID" \
-  --exclude "USA,AUS,IRL"
-
-# Build CSVs
-python3 "$SCRIPT" plan \
-  --app "YOUR_APP_ID" \
-  --yearly-sub "YEARLY_SUB_ID" \
-  --weekly-sub "WEEKLY_SUB_ID" \
-  --exclude "USA,AUS,IRL" \
-  --out-dir ./ppp-prices
-
-# Dry-run apply (then remove --dry-run after review)
-python3 "$SCRIPT" apply \
-  --yearly-sub "YEARLY_SUB_ID" \
-  --weekly-sub "WEEKLY_SUB_ID" \
-  --out-dir ./ppp-prices \
-  --start-date "YYYY-MM-DD" \
-  --dry-run
-```
-
-Ask Cursor to use the **asc-bigmac-ppp-pricing** skill when working on territory pricing.
+More skills will be added here as separate folders under `skills/`.
 
 ## Repository layout
 
 ```
-skills/asc-bigmac-ppp-pricing/
-├── SKILL.md           # Agent instructions (Cursor skill)
-├── reference.md       # Report templates, troubleshooting
-└── scripts/
-    └── ppp_plan.py    # analyze | plan | apply
+fwc-asc-skills/
+├── README.md
+├── LICENSE
+└── skills/
+    └── <skill-name>/
+        ├── SKILL.md
+        ├── reference.md   # optional
+        └── scripts/       # optional
 ```
 
-## Data sources
+Follow the [Agent Skills](https://cursor.com/docs/context/skills) format: each skill is a directory with a `SKILL.md` frontmatter (`name`, `description`).
 
-- **Prices:** App Store Connect API via `asc`
-- **PPP index:** [TheEconomist/big-mac-data](https://github.com/TheEconomist/big-mac-data) (`output-data/big-mac-full-index.csv`, latest observation)
+## Adding a skill
+
+1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter.
+2. Add a row to the table above.
+3. Keep skills focused; put long reference material in `reference.md` or `scripts/`.
+
+## Related packs
+
+- [rudrankriyam/app-store-connect-cli-skills](https://github.com/rudrankriyam/app-store-connect-cli-skills) — large official-adjacent ASC skill collection
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Big Mac index data is subject to [The Economist's terms](https://github.com/TheEconomist/big-mac-data); cite the index if you publish analyses.
-
-## Related
-
-- [App Store Connect CLI](https://github.com/rudrankriyam/App-Store-Connect-CLI)
-- [asc PPP pricing skill (CSV/equalize focus)](https://github.com/rudrankriyam/app-store-connect-cli-skills) — `asc-ppp-pricing`
-- [Proposed native PPP plan/apply in asc](https://github.com/rudrankriyam/App-Store-Connect-CLI/issues/928)
+MIT — see [LICENSE](LICENSE).
